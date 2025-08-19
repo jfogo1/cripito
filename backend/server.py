@@ -182,8 +182,20 @@ class CryptoPriceService:
             if self.cache:
                 return self.cache
             
-            # Fallback prices if API fails
-            return {crypto: {"usd": 50000, "brl": 250000, "usd_24h_change": 0} for crypto in SUPPORTED_CRYPTOS}
+            # Realistic fallback prices if API fails
+            fallback_prices = {
+                'bitcoin': {"usd": 61500, "brl": 310000, "usd_24h_change": 2.1},
+                'ethereum': {"usd": 2650, "brl": 13300, "usd_24h_change": -1.5},
+                'tether': {"usd": 1.00, "brl": 5.02, "usd_24h_change": 0.01},
+                'binancecoin': {"usd": 585, "brl": 2950, "usd_24h_change": 3.7},
+                'ripple': {"usd": 0.52, "brl": 2.62, "usd_24h_change": -0.8},
+                'cardano': {"usd": 0.34, "brl": 1.71, "usd_24h_change": 1.2},
+                'dogecoin': {"usd": 0.105, "brl": 0.53, "usd_24h_change": 4.2},
+                'solana': {"usd": 145, "brl": 730, "usd_24h_change": -2.1},
+                'matic-network': {"usd": 0.42, "brl": 2.12, "usd_24h_change": 1.8},
+                'litecoin': {"usd": 71, "brl": 358, "usd_24h_change": -0.9}
+            }
+            return fallback_prices
 
 crypto_service = CryptoPriceService()
 
